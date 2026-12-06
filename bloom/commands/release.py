@@ -970,6 +970,8 @@ def _perform_release(
         cmd = 'git remote -v'
         info(fmt("@{bf}@!==> @|@!") + str(cmd))
         subprocess.check_call(cmd, shell=True)
+        info("You can inspect the release repository in '{0}' before pushing."
+             .format(os.getcwd()))
         info("Releasing complete, push to release repository?")
         if not maybe_continue():
             error("User answered no to continue prompt, aborting.",
